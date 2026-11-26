@@ -58,14 +58,6 @@ The first build can take a few minutes. Leave the terminal running. Stop the sta
 - `DELETE /api/monitors/:id` — delete a monitor
 - `GET /api/monitors/:id/checks?limit=50` — check history
 
-## Important notes
-- This is a portfolio/local-development project, not a hardened commercial monitoring service.
-- There is no user authentication or multi-tenant isolation in this first version. Do not expose it publicly as-is.
-- Only public HTTP/HTTPS targets are accepted. The Python service rejects localhost/private/reserved IP targets and does not follow redirects.
-- The anomaly detector is intentionally explainable: it compares a new latency to recent successful measurements using a rolling median and median absolute deviation. It is a lightweight heuristic, not machine learning.
-- Checks run every 60 seconds while the monitor exists. The first check is queued immediately.
-- `docker compose down -v` deletes the PostgreSQL data volume.
-
 ## Development troubleshooting
 - If port 5173, 3000, 5432, 6379 or 8000 is already occupied, stop the conflicting application or change the host-side port in `docker-compose.yml`.
 - If the frontend says it cannot reach the API, check `docker compose ps` and `docker compose logs api`.
